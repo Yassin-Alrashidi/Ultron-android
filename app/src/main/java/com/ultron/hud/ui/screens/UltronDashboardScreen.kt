@@ -438,7 +438,7 @@ fun UltronDashboardScreen(
                         decorationBox = { inner ->
                             Box(
                                 modifier = Modifier
-                                    .weight(1f)
+                                    .fillMaxWidth()
                                     .padding(horizontal = 6.dp, vertical = 10.dp),
                                 contentAlignment = Alignment.CenterStart
                             ) {
