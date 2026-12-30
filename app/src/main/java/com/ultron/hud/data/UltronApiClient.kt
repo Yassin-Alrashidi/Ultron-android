@@ -63,10 +63,15 @@ class UltronApiClient {
         baseUrl: String,
         apiKey: String,
         message: String,
-        deep: Boolean = false
+        deep: Boolean = false,
+        imageBase64: String? = null,
+        imageMime: String? = null
     ): Result<ChatResponse> = withContext(Dispatchers.IO) {
         runCatching {
-            val payload = json.encodeToString(ChatRequest.serializer(), ChatRequest(message, deep))
+            val payload = json.encodeToString(
+                ChatRequest.serializer(),
+                ChatRequest(message, deep, imageBase64, imageMime)
+            )
             val req = Request.Builder()
                 .url(buildUrl(baseUrl, "/chat"))
                 .addHeader("x-ultron-key", apiKey)

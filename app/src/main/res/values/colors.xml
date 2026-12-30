@@ -1,8 +1,8 @@
 <resources>
-    <color name="ultron_void">#02060C</color>
-    <color name="ultron_cyan">#38BDF8</color>
+    <color name="ultron_void">#0E0E0E</color>
+    <color name="ultron_cyan">#C8F135</color>
     <color name="ultron_crimson">#EF4444</color>
-    <color name="jarvis_gold">#FBBF24</color>
-    <color name="sleep_amber">#F59E0B</color>
-    <color name="hud_panel">#D906111D</color>
+    <color name="jarvis_gold">#F2C94C</color>
+    <color name="sleep_amber">#8A7348</color>
+    <color name="hud_panel">#141414</color>
 </resources>

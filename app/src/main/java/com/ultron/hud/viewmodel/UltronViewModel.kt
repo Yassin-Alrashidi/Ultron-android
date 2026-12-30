@@ -1,6 +1,7 @@
 package com.ultron.hud.viewmodel
 
 import android.app.ActivityManager
+import android.util.Base64
 import android.app.Application
 import android.content.Context
 import android.content.Intent
@@ -80,6 +81,18 @@ class UltronViewModel(application: Application) : AndroidViewModel(application) 
 
     private val _shockwaveTrigger = MutableStateFlow(0)
     val shockwaveTrigger: StateFlow<Int> = _shockwaveTrigger.asStateFlow()
+
+    private val _attachedImage = MutableStateFlow<ByteArray?>(null)
+    val attachedImage: StateFlow<ByteArray?> = _attachedImage.asStateFlow()
+
+    fun attachImage(bytes: ByteArray) {
+        _attachedImage.value = bytes
+        showToast("Photo attached — add a question or tap Send.")
+    }
+
+    fun clearAttachedImage() {
+        _attachedImage.value = null
+    }
 
     private val _brainStatus = MutableStateFlow<BrainStatusResponse?>(null)
     val brainStatus: StateFlow<BrainStatusResponse?> = _brainStatus.asStateFlow()
@@ -250,7 +263,8 @@ class UltronViewModel(application: Application) : AndroidViewModel(application) 
      * Never clears the user's draft if busy or missing API key.
      */
     fun sendMessage(rawText: String, deep: Boolean = false, fromVoice: Boolean = false) {
-        val text = rawText.trim()
+        val imgBytes = _attachedImage.value
+        val text = rawText.trim().ifEmpty { if (imgBytes != null) "Describe and analyze this image." else "" }
         if (text.isEmpty()) return
 
         val s = _settings.value
@@ -268,7 +282,7 @@ class UltronViewModel(application: Application) : AndroidViewModel(application) 
         }
 
         if (!fromVoice) _draftInput.value = ""
-        _shockwaveTrigger.value += 1
+        if (!fromVoice) _attachedImage.value = null
         _isBusy.value = true
 
         appendMessage(
@@ -276,12 +290,18 @@ class UltronViewModel(application: Application) : AndroidViewModel(application) 
                 id = UUID.randomUUID().toString(),
                 isUser = true,
                 text = text,
-                timestamp = shortTime()
+                timestamp = shortTime(),
+                imageBytes = if (!fromVoice) imgBytes else null
             )
         )
 
+        val imgB64 = if (!fromVoice && imgBytes != null) {
+            Base64.encodeToString(imgBytes, Base64.NO_WRAP)
+        } else null
+        val imgMime = if (imgB64 != null) "image/jpeg" else null
+
         viewModelScope.launch {
-            val result = api.sendChat(s.baseUrl, s.apiKey, text, deep)
+            val result = api.sendChat(s.baseUrl, s.apiKey, text, deep, imgB64, imgMime)
             result.onSuccess { resp ->
                 _isOnline.value = true
                 if (resp.modeSwitched) {

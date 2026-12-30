@@ -6,31 +6,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.ultron.hud.data.UltronMode
 
+/**
+ * Quiet Matte Obsidian + Surgical Acid Lime (#C8F135)
+ * Zero generic blue AI templates — calm, editorial, tactile.
+ */
 object UltronColors {
-    val Void = Color(0xFF02060C)
-    val Panel = Color(0xCC06111D)
-    val PanelElevated = Color(0xE60A1929)
-    val BorderMuted = Color(0x3338BDF8)
+    val Bg = Color(0xFF0E0E0E)
+    val Surface = Color(0xFF141414)
+    val SurfaceElevated = Color(0xFF1C1C1C)
+    val Border = Color(0xFF242424)
+    val BorderStrong = Color(0xFF333333)
 
-    val UltronPrimary = Color(0xFF38BDF8)
-    val UltronAccent = Color(0xFFEF4444)
+    val TextPrimary = Color(0xFFF2F0EC)
+    val TextSecondary = Color(0xFF8A8780)
+    val TextMuted = Color(0xFF5A5752)
 
-    val JarvisPrimary = Color(0xFF22D3EE)
-    val JarvisAccent = Color(0xFFFBBF24)
+    val UltronAccent = Color(0xFFC8F135) // electric acid lime
+    val JarvisAccent = Color(0xFFF2C94C) // warm sand gold
+    val SleepAccent = Color(0xFF8A7348)  // muted amber
 
-    val SleepPrimary = Color(0xFFF59E0B)
-    val SleepAccent = Color(0xFF92400E)
-
-    val TextPrimary = Color(0xFFE0F2FE)
-    val TextSecondary = Color(0xFF94A3B8)
-    val Online = Color(0xFF34D399)
-    val Offline = Color(0xFFF87171)
-
-    fun primaryFor(mode: UltronMode): Color = when (mode) {
-        UltronMode.ULTRON -> UltronPrimary
-        UltronMode.JARVIS -> JarvisPrimary
-        UltronMode.SLEEP -> SleepPrimary
-    }
+    val Online = Color(0xFFC8F135)
+    val Danger = Color(0xFFEF6B5B)
 
     fun accentFor(mode: UltronMode): Color = when (mode) {
         UltronMode.ULTRON -> UltronAccent
@@ -40,11 +36,12 @@ object UltronColors {
 }
 
 private val UltronDarkScheme = darkColorScheme(
-    primary = UltronColors.UltronPrimary,
-    secondary = UltronColors.UltronAccent,
-    background = UltronColors.Void,
-    surface = UltronColors.Panel,
-    onPrimary = UltronColors.Void,
+    primary = UltronColors.UltronAccent,
+    secondary = UltronColors.JarvisAccent,
+    background = UltronColors.Bg,
+    surface = UltronColors.Surface,
+    surfaceVariant = UltronColors.SurfaceElevated,
+    onPrimary = Color(0xFF0E0E0E),
     onBackground = UltronColors.TextPrimary,
     onSurface = UltronColors.TextPrimary
 )

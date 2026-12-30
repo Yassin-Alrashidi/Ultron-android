@@ -85,7 +85,9 @@ data class MemoryResponse(
 @Serializable
 data class ChatRequest(
     val message: String,
-    val deep: Boolean = false
+    val deep: Boolean = false,
+    @SerialName("image_base64") val imageBase64: String? = null,
+    @SerialName("image_mime") val imageMime: String? = null
 )
 
 @Serializable
@@ -116,7 +118,8 @@ data class ChatMessage(
     val provider: String = "",
     val totalMs: Int = 0,
     val brainHits: List<String> = emptyList(),
-    val isError: Boolean = false
+    val isError: Boolean = false,
+    val imageBytes: ByteArray? = null
 )
 
 data class WeatherState(
