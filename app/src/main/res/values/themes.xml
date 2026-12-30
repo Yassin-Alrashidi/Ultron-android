@@ -1,0 +1,14 @@
+<resources>
+    <style name="Theme.Ultron" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ultron_void</item>
+        <item name="android:statusBarColor">@color/ultron_void</item>
+        <item name="android:navigationBarColor">@color/ultron_void</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Ultron.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ultron_void</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Ultron</item>
+    </style>
+</resources>
